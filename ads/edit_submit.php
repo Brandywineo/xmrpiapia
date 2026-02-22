@@ -9,6 +9,7 @@ require_once __DIR__ . '/../includes/csrf.php';
 csrf_verify(); // ✅ correct function
 
 require_once __DIR__ . '/../db/database.php';
+$pdo = db_get_pdo();
 require_once __DIR__ . '/lib/ad_updater.php';
 require_once __DIR__ . '/../includes/flash.php';
 

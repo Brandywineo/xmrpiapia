@@ -6,6 +6,7 @@ require_once __DIR__ . '/../includes/auth.php';
 require_login();
 
 require_once __DIR__ . '/../db/database.php';
+$pdo = db_get_pdo();
 
 $id = (int)($_POST['id'] ?? 0);
 $userId = (int)$_SESSION['user_id'];

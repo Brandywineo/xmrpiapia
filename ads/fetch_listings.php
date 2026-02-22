@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../db/database.php';
+$pdo = db_get_pdo();
 require_once __DIR__ . '/lib/reputation_reviews.php';
 require_once __DIR__ . '/lib/reputation_trades.php';
 
