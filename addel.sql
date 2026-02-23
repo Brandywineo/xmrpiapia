@@ -35,7 +35,7 @@ CREATE TABLE `admin_actions` (
   KEY `idx_admin_actions_actor_created` (`actor_user_id`,`created_at`),
   KEY `idx_admin_actions_target` (`target_type`,`target_id`),
   CONSTRAINT `fk_admin_actions_actor` FOREIGN KEY (`actor_user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -45,7 +45,9 @@ CREATE TABLE `admin_actions` (
 LOCK TABLES `admin_actions` WRITE;
 /*!40000 ALTER TABLE `admin_actions` DISABLE KEYS */;
 INSERT INTO `admin_actions` VALUES
-(1,1,'moderator_promote','user',2,'{\"reason\":\"manual role update\"}','2026-02-22 09:47:12');
+(1,1,'moderator_promote','user',2,'{\"reason\":\"manual role update\"}','2026-02-22 09:47:12'),
+(2,1,'user_flag_scam','user',3,'{\"note\":\"admin review\"}','2026-02-22 12:40:58'),
+(3,1,'user_unflag_scam','user',3,'{\"note\":\"admin review\"}','2026-02-22 12:41:53');
 /*!40000 ALTER TABLE `admin_actions` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -95,7 +97,7 @@ CREATE TABLE `balance_ledger` (
   PRIMARY KEY (`id`),
   KEY `user_id` (`user_id`),
   CONSTRAINT `fk_ledger_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -119,7 +121,11 @@ INSERT INTO `balance_ledger` VALUES
 (12,3,'escrow_release',2,0.000500000000,'debit','unlocked',0.000188000000,'2026-02-22 10:32:25'),
 (13,4,'escrow_release',2,0.000500000000,'credit','unlocked',0.000500000000,'2026-02-22 10:32:25'),
 (14,4,'fee',2,0.000005000000,'debit','unlocked',0.000495000000,'2026-02-22 10:32:25'),
-(15,1,'fee',2,0.000005000000,'credit','unlocked',0.001017000000,'2026-02-22 10:32:25');
+(15,1,'fee',2,0.000005000000,'credit','unlocked',0.001017000000,'2026-02-22 10:32:25'),
+(16,3,'escrow_lock',3,0.000500000000,'debit','locked',-0.000312000000,'2026-02-23 09:46:44'),
+(17,3,'escrow_release',3,0.000500000000,'credit','unlocked',0.000188000000,'2026-02-23 09:47:23'),
+(18,3,'escrow_lock',4,0.000500000000,'debit','locked',-0.000312000000,'2026-02-23 10:00:13'),
+(19,3,'escrow_release',4,0.000500000000,'credit','unlocked',0.000188000000,'2026-02-23 10:00:24');
 /*!40000 ALTER TABLE `balance_ledger` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -203,7 +209,7 @@ CREATE TABLE `listings` (
 LOCK TABLES `listings` WRITE;
 /*!40000 ALTER TABLE `listings` DISABLE KEYS */;
 INSERT INTO `listings` VALUES
-(3,2,'buy','bch',1.000,1.000000000000,10.000000000000,10,'ltcdf56tffttyuhbhrdse5578ikmfdsee45f6un8n8bfe35uj',NULL,NULL,NULL,'active','2026-01-28 07:59:17'),
+(3,2,'buy','xlm',1.000,1.000000000000,10.000000000000,10,'ltcdf56tffttyuhbhrdse5578ikmfdsee45f6un8n8bfe35uj',NULL,NULL,NULL,'active','2026-01-28 07:59:17'),
 (4,1,'buy','btc',0.300,8.000000000000,25.000000000000,10,'btcvfdtyhjikiokny67h78ihy55fgy7u88ij',NULL,NULL,NULL,'active','2026-01-28 15:57:54'),
 (6,2,'sell','dot',1.000,0.001000000000,0.002000000000,10,'linkdhshdjcjdiaiajnxjoekjdjcndjnd','0xSellerReceiveLinkAddressSample',NULL,NULL,'active','2026-01-30 05:50:27'),
 (10,2,'buy','sol',1.000,1.000000000000,8.000000000000,30,'i pay quickly',NULL,NULL,NULL,'active','2026-02-22 06:40:52'),
@@ -241,7 +247,7 @@ CREATE TABLE `message_threads` (
 LOCK TABLES `message_threads` WRITE;
 /*!40000 ALTER TABLE `message_threads` DISABLE KEYS */;
 INSERT INTO `message_threads` VALUES
-(1,1,2,NULL,7,'2026-02-22 05:40:27','2026-02-22 09:52:28'),
+(1,1,2,NULL,16,'2026-02-22 05:40:27','2026-02-23 12:04:49'),
 (2,3,4,2,13,'2026-02-22 10:24:10','2026-02-22 10:42:16');
 /*!40000 ALTER TABLE `message_threads` ENABLE KEYS */;
 UNLOCK TABLES;
@@ -270,8 +276,8 @@ CREATE TABLE `message_unlock_attempts` (
 LOCK TABLES `message_unlock_attempts` WRITE;
 /*!40000 ALTER TABLE `message_unlock_attempts` DISABLE KEYS */;
 INSERT INTO `message_unlock_attempts` VALUES
-(1,0,NULL,'2026-02-22 09:36:59'),
-(2,0,NULL,'2026-02-22 09:42:24'),
+(1,0,NULL,'2026-02-23 05:40:04'),
+(2,0,NULL,'2026-02-23 12:04:59'),
 (3,0,NULL,'2026-02-22 10:28:07'),
 (4,0,NULL,'2026-02-22 10:25:07');
 /*!40000 ALTER TABLE `message_unlock_attempts` ENABLE KEYS */;
@@ -295,7 +301,7 @@ CREATE TABLE `message_unlock_sessions` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `idx_unlock_token` (`user_id`,`token_hash`),
   CONSTRAINT `fk_unlock_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -305,10 +311,16 @@ CREATE TABLE `message_unlock_sessions` (
 LOCK TABLES `message_unlock_sessions` WRITE;
 /*!40000 ALTER TABLE `message_unlock_sessions` DISABLE KEYS */;
 INSERT INTO `message_unlock_sessions` VALUES
-(1,1,'c743c549130532883adb65d5aa663fa21b75aa9586cb9cd7591074ba7e2f59e4','$2y$10$XJn4X.kOtF.LMXHQFUHiZ.whCcV4koxp8nL0Q0ycKnhvs2JDi45E6','2026-02-22 10:06:59','2026-02-22 09:36:59',NULL),
+(1,1,'c743c549130532883adb65d5aa663fa21b75aa9586cb9cd7591074ba7e2f59e4','$2y$10$XJn4X.kOtF.LMXHQFUHiZ.whCcV4koxp8nL0Q0ycKnhvs2JDi45E6','2026-02-22 10:06:59','2026-02-22 09:36:59','2026-02-23 05:40:04'),
 (2,2,'2196127c82a8abec27dac09141ee5e550db115cbecef954cf945b78a6b673800','$2y$10$weODrz407gLJyBBw3udIkePLDDAgjNASLJQVjavWtZNCdQuVdTWIK','2026-02-22 10:12:24','2026-02-22 09:42:24','2026-02-22 10:30:55'),
 (3,4,'bb5f05815d16057b731a4fbdfb408f53c3a8c7a1b4845cd7c68bb5d1d057ee9b','$2y$10$iMQ5gvo7qh7dPBEwAum0Pu9jUmotkGEIOOZVOzKxTQJ4aP91llAt2','2026-02-22 10:55:07','2026-02-22 10:25:07',NULL),
-(4,3,'599be840a1052071e367f134c4198c63c67b8dbac205bbbad5feb05a1011e88a','$2y$10$3m.uv03GdWDhvhoF0..Ry.9P9ZakhHgyvDasVr0YN5svbcG1jNyn6','2026-02-22 10:58:07','2026-02-22 10:28:07',NULL);
+(4,3,'599be840a1052071e367f134c4198c63c67b8dbac205bbbad5feb05a1011e88a','$2y$10$3m.uv03GdWDhvhoF0..Ry.9P9ZakhHgyvDasVr0YN5svbcG1jNyn6','2026-02-22 10:58:07','2026-02-22 10:28:07',NULL),
+(5,2,'f75d2e0a52f8710915ddb9189032cb02b66c48f2ac75a94a8791dbb8557d13b3','$2y$10$weODrz407gLJyBBw3udIkePLDDAgjNASLJQVjavWtZNCdQuVdTWIK','2026-02-22 13:08:14','2026-02-22 12:38:14','2026-02-23 04:18:03'),
+(6,2,'bc5858638fe21bf2d51f59b54d6fef79e7c173ee6707db5ae796d73d04a24a6f','$2y$10$weODrz407gLJyBBw3udIkePLDDAgjNASLJQVjavWtZNCdQuVdTWIK','2026-02-23 04:48:03','2026-02-23 04:18:03','2026-02-23 05:54:58'),
+(7,1,'5b759c6270aa892b0f8c1620d2f3c19e0741e5a4da537ddca461db638581578a','$2y$10$XJn4X.kOtF.LMXHQFUHiZ.whCcV4koxp8nL0Q0ycKnhvs2JDi45E6','2026-02-23 06:10:04','2026-02-23 05:40:04',NULL),
+(8,2,'5f7d9abcbaaa3f045b5dd9400feb3b86eb08eea29de8d3abbb43f10d750a92a6','$2y$10$weODrz407gLJyBBw3udIkePLDDAgjNASLJQVjavWtZNCdQuVdTWIK','2026-02-23 06:25:29','2026-02-23 05:55:29','2026-02-23 12:04:26'),
+(9,2,'618a752a83df1930e3e92e0d7c01e9b1919cb8dc3d1a3b722e2dd7980bc08e4c','$2y$10$weODrz407gLJyBBw3udIkePLDDAgjNASLJQVjavWtZNCdQuVdTWIK','2026-02-23 12:34:26','2026-02-23 12:04:26','2026-02-23 12:04:42'),
+(10,2,'1486e47228cd6c9496f45c2ff408742baa68c79756ea472db682f263550cee00','$2y$10$weODrz407gLJyBBw3udIkePLDDAgjNASLJQVjavWtZNCdQuVdTWIK','2026-02-23 12:34:59','2026-02-23 12:04:59',NULL);
 /*!40000 ALTER TABLE `message_unlock_sessions` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -333,7 +345,7 @@ CREATE TABLE `messages` (
   CONSTRAINT `fk_msg_recipient` FOREIGN KEY (`recipient_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_msg_sender` FOREIGN KEY (`sender_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_msg_thread` FOREIGN KEY (`thread_id`) REFERENCES `message_threads` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -355,7 +367,10 @@ INSERT INTO `messages` VALUES
 (10,2,4,3,'-----BEGIN PGP MESSAGE-----\n\nhF4DEEWWTfKjH1wSAQdAEj7+65o6khXL37+1lvSWc+BqFw8ryX7b5lomqd0N+1sw\n08EQYj4fzxWK7qT5u2cZF43xcU7o9xnr38ljZKCr03MoILPHfBWZEVo2XeMNt6mK\nhF4D+LlrjI5fKuASAQdAvs8/E6CfDMZXwG/EeRfbEUP+fSrKlcVRNNiwjpsxkU4w\nnmviMlBkaZqr/iorfnZmixsicV0onFttj9V3kmJmEVQ68OdlOJKskhYXRQPzv9c5\nhF4Do0hHuU6CToYSAQdAxR3BopUThpD83Isf1dlmX5Wsus14Ec+vqbOdOSDUeysw\nkCteBs9/i22HodUvFGbNf5HgErx2+pczVb0IKT4TVSkwCYWTjZLXK8Tv+SWM2cFu\n1EsBCQIQHPh2cjq/WH/yjaMg+uHj9j2o5dadZ7XZKryk1RS4y2LLMaNzgsCNhlLZ\nHDwwL8QWawzCRKzTKWoe4V/BdznNF+VVFaKUTgo=\n=nHRY\n-----END PGP MESSAGE-----\n','2026-02-22 10:28:49'),
 (11,2,3,4,'-----BEGIN PGP MESSAGE-----\n\nhF4D+LlrjI5fKuASAQdABq0ljur63E1fKEN3k88sGsF+UuFqsNo/RAjN6XP0ZQUw\nsXlQc4qwRSI8VYXRdaPUszNCeUPUt281SQB6xdrq7tPXTjT4RLcG3wxfoqs8StM1\nhF4DEEWWTfKjH1wSAQdAertBMeI/vlXbkvX4OGZxs9giVE2Ye0LyTT71lChTSl0w\nbUJ0fFC7Al9VJaQhFHwCnzoUmQ01ZDLAPj5wJmkb0lWxEKQhOLR1Sm1SV4SaicLO\nhF4Do0hHuU6CToYSAQdA87ZVgM9DxVI4KN7dTfh1QLO0XOKRgUWH34ky9nR30Sww\n26l//NLo48BLWiUqj87Qk+RWXPlw2e4n8rI7rkS8IeP30U/rR8Yf1Ap/bY2YmV47\n1HUBCQIQJghah2fNjHRSSDr82v/bxWlJAv2qNB01Kih3M/Cmx3h14dN1i9yxMz/5\n4MLZsp70Aa9nSpLhHQr0MEb2tP/IUCUGV0cPbjQYNl1ox+HYxBOe+tBOfiWwR+N8\nHNadPvywIgz1uMhRSd2Wso4nVxQDGaw=\n=uqno\n-----END PGP MESSAGE-----\n','2026-02-22 10:29:11'),
 (12,2,4,3,'-----BEGIN PGP MESSAGE-----\n\nhF4DEEWWTfKjH1wSAQdAXLhhztaXOkWEy8pcbXwqheo+Y6H/ogalCFwqcZoeZBEw\nhfSZ9lu6Ba/PIg9PML/fjx7Tan99obPGaAWjHHbDojBZXbHR2Oht3flSR+jK5iee\nhF4D+LlrjI5fKuASAQdAJOxBEENlepRT/R5fdfLMOl8J46olQs3qBYjXTHkFx3gw\nUTnHwBhFyGszI5YshosBs6VA6Ugw1arSL0pUvGlDz/eYXhLhWfdyHnsvwVqOOy+D\nhF4Do0hHuU6CToYSAQdA5Xqxv9HOXeUM71O0q+C83yZLWki8mTI6Ci9de43XjQ4w\nqDzv8PYow2aGKBTjQSK1eo5M4bTMARAd2WtlB+Ll13V0D7qUIBSMSImHH7MRxR4B\n1E0BCQIQi5rY8UxXYQD7F4shVxxmazDnRU32G8IPDftWAFGwWOjRjHPFpvhF5rW1\ng+suWKsdY2uNam2nZpQ3crMOtKaKyJeqywSNjzUwhA==\n=Uy69\n-----END PGP MESSAGE-----\n','2026-02-22 10:33:57'),
-(13,2,4,3,'-----BEGIN PGP MESSAGE-----\n\nhF4DEEWWTfKjH1wSAQdABHeKurwTurJFCKcBaM9rVjYhZMlY+4l4XnnziWuvNysw\nTEh9ltMnalam1T9AvRbJ/kKQNSM8VdBzOsq9gW8akp/5P1b/T6Aauc3tdf5AjoUG\nhF4D+LlrjI5fKuASAQdA4o3bAp2cSNqic10iEzlBVTW/UiR4gyuKozT02dKrUm8w\nEG/GHMfvk3gNAt0TqwFtTsWh6e3uEGqLGyKo6R602+j8xxmmXoYZIGGYy11+VLcE\nhF4Do0hHuU6CToYSAQdAjXGozaHQEiMHLko7438M5fiyFq4aQVbDR0wqY5PPKl4w\n/ElNjGJnkJYEJTa6w5eO5HhY4rTRwmePjqfv14BwNkOxW4ff7oj3dGqCftiEyAaq\n1FwBCQIQ4G9etCV0OBBpUcXLy08SkuxOqk0QsYnv6a+GOIV7TXmoBKctFWTwIipy\nxsVAu8uFbFJgcj33ogl+NPo+g50ZiSvwYIHlcyjuEdyZIHKtYdn+tIej0GbcJA==\n=l7y3\n-----END PGP MESSAGE-----\n','2026-02-22 10:42:16');
+(13,2,4,3,'-----BEGIN PGP MESSAGE-----\n\nhF4DEEWWTfKjH1wSAQdABHeKurwTurJFCKcBaM9rVjYhZMlY+4l4XnnziWuvNysw\nTEh9ltMnalam1T9AvRbJ/kKQNSM8VdBzOsq9gW8akp/5P1b/T6Aauc3tdf5AjoUG\nhF4D+LlrjI5fKuASAQdA4o3bAp2cSNqic10iEzlBVTW/UiR4gyuKozT02dKrUm8w\nEG/GHMfvk3gNAt0TqwFtTsWh6e3uEGqLGyKo6R602+j8xxmmXoYZIGGYy11+VLcE\nhF4Do0hHuU6CToYSAQdAjXGozaHQEiMHLko7438M5fiyFq4aQVbDR0wqY5PPKl4w\n/ElNjGJnkJYEJTa6w5eO5HhY4rTRwmePjqfv14BwNkOxW4ff7oj3dGqCftiEyAaq\n1FwBCQIQ4G9etCV0OBBpUcXLy08SkuxOqk0QsYnv6a+GOIV7TXmoBKctFWTwIipy\nxsVAu8uFbFJgcj33ogl+NPo+g50ZiSvwYIHlcyjuEdyZIHKtYdn+tIej0GbcJA==\n=l7y3\n-----END PGP MESSAGE-----\n','2026-02-22 10:42:16'),
+(14,1,1,2,'-----BEGIN PGP MESSAGE-----\n\nhF4D8o/2bl9T7dUSAQdAmpx9mgsETz7w7APzZ9ipFSvIZjk5Q0HSjEevLsKbPCow\nZP5dz/p8Zk4brO82uO0xKr4udlCHpzXGOgMR9bI2PaWr5Lg4Hc1+kZIdCqO3VCtv\nhF4Do0hHuU6CToYSAQdAS4oPRa8YL6qD1Bf4AFRtKs63cdGt+HOJclxauGwcB28w\neQBdcvmJZD/ohy4fioSC8YONymOhTqy/d/YuWsoZfkgqv4tEMgHXBklL/yTxPe1/\n1FcBCQIQmmilb4YNcMQ3cn92lVGMq/IpObzt5VEeaj/X/3MOrVmCSjpo9oUqTnNw\n9gBrPhxvXukMvuW3YEHExdZV2gUpbQXGkGmmcQYFaMt0ZSwttHcfWPs=\n=ozyw\n-----END PGP MESSAGE-----\n','2026-02-23 05:54:19'),
+(15,1,2,1,'-----BEGIN PGP MESSAGE-----\n\nhF4Do0hHuU6CToYSAQdAI2hmwQRYT4FplcBK36KzDMB0pOPzsb8r0MEnuDnEHQMw\nBYEIIvfhH/B9H05qcbBAqMNDKiwwdcwH+bDuuHr84Rcd+WZNxa2qkJhsy2UK0s4G\nhF4D8o/2bl9T7dUSAQdAZxXvgMmob/MiIzKnOkfOwNhWhU1R7Xi7CpGdYCD2iVsw\nYlQB1e/Y1dqBQ30+ogHNOwdO0MQ49cTBPDyob4Z5Gaml6LHvf7QvS/KySWFvu47F\n1EkBCQIQ+k40C1usqCKGpg++j7EuUI8+i3IH7oyYZpop9I7VynE3ByNz7KXpAl7W\no2emyn/SRcC2TAGRLQTz/JqMl8710iRP3X14\n=JMuo\n-----END PGP MESSAGE-----\n','2026-02-23 05:55:54'),
+(16,1,2,1,'-----BEGIN PGP MESSAGE-----\n\nhF4Do0hHuU6CToYSAQdAN2fXGQJD7FDBK4WeIlIb1KjYb01RlNnTF1U3orYXngEw\nKc46otJM/+gIGmuslOmvhyAJ1KbD3mvxM1b/9kT+7oq57d1hrAOdza2F0T5VwzWA\nhF4D8o/2bl9T7dUSAQdAZFQ5sh15/skEJSMTSkMglcucABYwtx43cTQsiwizzz8w\nT2A5S7CIg7WMJ5fWEV3BqRhPkmFHhFyVhTLVnLAAQejPO2DGfW/2dYGH7guNN7sv\n1EkBCQIQNdQcXrPA59nMCnsMOaUMvOs/CqD1eutoOmWF0KfS0uDAOP5fmbsbSy8l\nH+ZtDc4NKxJwsp048EqSTVXod+YXHuJoNM9A\n=MOYr\n-----END PGP MESSAGE-----\n','2026-02-23 12:04:49');
 /*!40000 ALTER TABLE `messages` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -385,7 +400,7 @@ CREATE TABLE `notifications` (
   KEY `idx_notifications_user_created` (`user_id`,`created_at`),
   KEY `idx_notifications_user_read` (`user_id`,`is_read`),
   CONSTRAINT `fk_notifications_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=29 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=34 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -398,18 +413,18 @@ INSERT INTO `notifications` VALUES
 (1,2,'withdrawal_pending','Withdrawal request created','Your withdrawal request has been queued for broadcast.','withdrawal',1,NULL,1,'2026-02-13 12:12:38',NULL,'2026-02-13 10:51:31','2026-02-13 12:12:38'),
 (2,2,'withdrawal_failed','Withdrawal failed','Withdrawal could not be broadcast. Reserved balance has been restored.','withdrawal',1,NULL,1,'2026-02-14 06:44:32',NULL,'2026-02-14 06:43:36','2026-02-14 06:44:32'),
 (8,2,'message_new','New secure message','You have a new secure message from Habibi.','message_thread',1,NULL,1,'2026-02-22 10:46:06',NULL,'2026-02-22 09:37:11','2026-02-22 10:46:06'),
-(9,1,'message_new','New secure message','You have a new secure message from anonwan.','message_thread',1,NULL,0,NULL,NULL,'2026-02-22 09:43:00','2026-02-22 09:43:00'),
+(9,1,'message_new','New secure message','You have a new secure message from anonwan.','message_thread',1,NULL,1,'2026-02-23 05:41:02',NULL,'2026-02-22 09:43:00','2026-02-23 05:41:02'),
 (10,2,'message_new','New secure message','You have a new secure message from Habibi.','message_thread',1,NULL,1,'2026-02-22 10:46:06',NULL,'2026-02-22 09:43:55','2026-02-22 10:46:06'),
-(11,1,'message_new','New secure message','You have a new secure message from anonwan.','message_thread',1,NULL,0,NULL,NULL,'2026-02-22 09:45:40','2026-02-22 09:45:40'),
+(11,1,'message_new','New secure message','You have a new secure message from anonwan.','message_thread',1,NULL,1,'2026-02-23 05:40:50',NULL,'2026-02-22 09:45:40','2026-02-23 05:40:50'),
 (12,2,'message_new','New secure message','You have a new secure message from Habibi.','message_thread',1,NULL,1,'2026-02-22 10:46:06',NULL,'2026-02-22 09:48:17','2026-02-22 10:46:06'),
-(13,1,'message_new','New secure message','You have a new secure message from anonwan.','message_thread',1,NULL,0,NULL,NULL,'2026-02-22 09:49:50','2026-02-22 09:49:50'),
+(13,1,'message_new','New secure message','You have a new secure message from anonwan.','message_thread',1,NULL,1,'2026-02-23 05:38:44',NULL,'2026-02-22 09:49:50','2026-02-23 05:38:44'),
 (14,2,'message_new','New secure message','You have a new secure message from Habibi.','message_thread',1,NULL,1,'2026-02-22 10:46:06',NULL,'2026-02-22 09:52:28','2026-02-22 10:46:06'),
 (15,2,'trade_paid','Trade marked as paid','Trade #1 was marked paid by buyer. Seller can now release escrow.','trade',1,NULL,1,'2026-02-22 10:46:06',NULL,'2026-02-22 09:56:18','2026-02-22 10:46:06'),
 (16,3,'trade_released','Escrow released','Trade #1 escrow was released by seller. Please submit your review.','trade',1,NULL,1,'2026-02-22 10:39:14',NULL,'2026-02-22 09:56:33','2026-02-22 10:39:14'),
 (17,3,'trade_paid','Trade marked as paid','Trade #2 was marked paid by buyer. Seller can now release escrow.','trade',2,NULL,1,'2026-02-22 10:39:14',NULL,'2026-02-22 10:23:20','2026-02-22 10:39:14'),
 (18,4,'trade_disputed','Trade dispute opened','Trade #2 has been disputed and is awaiting moderator review.','trade',2,NULL,1,'2026-02-22 10:34:40',NULL,'2026-02-22 10:23:49','2026-02-22 10:34:40'),
-(19,2,'trade_dispute_queue','New dispute requires review','Trade #2 was disputed. Open dispute queue to review.','trade',2,NULL,1,'2026-02-22 10:46:06',NULL,'2026-02-22 10:23:49','2026-02-22 10:46:06'),
-(20,1,'trade_dispute_queue','New dispute requires review','Trade #2 was disputed. Open dispute queue to review.','trade',2,NULL,0,NULL,NULL,'2026-02-22 10:23:49','2026-02-22 10:23:49'),
+(19,2,'trade_dispute_queue','New dispute requires review','Trade #2 was disputed. Open dispute queue to review.','trade',2,NULL,1,'2026-02-23 05:38:16',NULL,'2026-02-22 10:23:49','2026-02-23 05:38:16'),
+(20,1,'trade_dispute_queue','New dispute requires review','Trade #2 was disputed. Open dispute queue to review.','trade',2,NULL,1,'2026-02-23 05:41:17',NULL,'2026-02-22 10:23:49','2026-02-23 05:41:17'),
 (21,3,'message_new','New secure message','You have a new secure message from Danie.','message_thread',2,NULL,1,'2026-02-22 10:39:14',NULL,'2026-02-22 10:27:47','2026-02-22 10:39:14'),
 (22,4,'message_new','New secure message','You have a new secure message from sawiti.','message_thread',2,NULL,1,'2026-02-22 10:34:40',NULL,'2026-02-22 10:28:36','2026-02-22 10:34:40'),
 (23,3,'message_new','New secure message','You have a new secure message from Danie.','message_thread',2,NULL,1,'2026-02-22 10:39:14',NULL,'2026-02-22 10:28:49','2026-02-22 10:39:14'),
@@ -417,7 +432,12 @@ INSERT INTO `notifications` VALUES
 (25,4,'trade_dispute_resolved','Dispute resolved','Trade #2 dispute was resolved in favor of buyer.','trade',2,NULL,1,'2026-02-22 10:34:40',NULL,'2026-02-22 10:32:25','2026-02-22 10:34:40'),
 (26,3,'trade_dispute_resolved','Dispute resolved','Trade #2 dispute was resolved in favor of buyer.','trade',2,NULL,1,'2026-02-22 10:39:14',NULL,'2026-02-22 10:32:25','2026-02-22 10:39:14'),
 (27,3,'message_new','New secure message','You have a new secure message from Danie.','message_thread',2,NULL,1,'2026-02-22 10:39:14',NULL,'2026-02-22 10:33:57','2026-02-22 10:39:14'),
-(28,3,'message_new','New secure message','You have a new secure message from Danie.','message_thread',2,NULL,0,NULL,NULL,'2026-02-22 10:42:16','2026-02-22 10:42:16');
+(28,3,'message_new','New secure message','You have a new secure message from Danie.','message_thread',2,NULL,0,NULL,NULL,'2026-02-22 10:42:16','2026-02-22 10:42:16'),
+(29,2,'message_new','New secure message','You have a new secure message from Habibi.','message_thread',1,NULL,1,'2026-02-23 05:54:58',NULL,'2026-02-23 05:54:19','2026-02-23 05:54:58'),
+(30,1,'message_new','New secure message','You have a new secure message from anonwan.','message_thread',1,NULL,1,'2026-02-23 08:05:48',NULL,'2026-02-23 05:55:54','2026-02-23 08:05:48'),
+(31,3,'trade_cancelled','Trade cancelled','Trade #3 was cancelled before payment confirmation.','trade',3,NULL,0,NULL,NULL,'2026-02-23 09:47:23','2026-02-23 09:47:23'),
+(32,3,'trade_cancelled','Trade cancelled','Trade #4 was cancelled before payment confirmation.','trade',4,NULL,0,NULL,NULL,'2026-02-23 10:00:24','2026-02-23 10:00:24'),
+(33,1,'message_new','New secure message','You have a new secure message from anonwan.','message_thread',1,NULL,0,NULL,NULL,'2026-02-23 12:04:49','2026-02-23 12:04:49');
 /*!40000 ALTER TABLE `notifications` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -541,7 +561,7 @@ CREATE TABLE `staff_roles` (
   UNIQUE KEY `uniq_staff_user` (`user_id`),
   KEY `idx_staff_role` (`role`),
   CONSTRAINT `fk_staff_roles_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=368 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=584 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -777,7 +797,7 @@ CREATE TABLE `trades` (
   CONSTRAINT `fk_trade_buyer` FOREIGN KEY (`buyer_id`) REFERENCES `users` (`id`),
   CONSTRAINT `fk_trade_listing` FOREIGN KEY (`listing_id`) REFERENCES `listings` (`id`),
   CONSTRAINT `fk_trade_seller` FOREIGN KEY (`seller_id`) REFERENCES `users` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -788,7 +808,9 @@ LOCK TABLES `trades` WRITE;
 /*!40000 ALTER TABLE `trades` DISABLE KEYS */;
 INSERT INTO `trades` VALUES
 (1,6,3,2,0.001200000000,'dot','0xSellerReceiveLinkAddressSample',NULL,NULL,243.939052770000,1.000,246.378443297700,0.295654131957,0.000012000000,'released','2026-02-22 10:05:11','2026-02-22 09:55:11','2026-02-22 09:56:33'),
-(2,11,4,3,0.000500000000,'btc','bcndjs7w8widj2idj9xijjeow99q9ksnnxjos99w919oxkmd','btc',NULL,0.004749600000,1.000,0.004797096000,0.000002398548,0.000005000000,'dispute_resolved_buyer','2026-02-22 10:52:19','2026-02-22 10:22:19','2026-02-22 10:32:25');
+(2,11,4,3,0.000500000000,'btc','bcndjs7w8widj2idj9xijjeow99q9ksnnxjos99w919oxkmd','btc',NULL,0.004749600000,1.000,0.004797096000,0.000002398548,0.000005000000,'dispute_resolved_buyer','2026-02-22 10:52:19','2026-02-22 10:22:19','2026-02-22 10:32:25'),
+(3,11,2,3,0.000500000000,'btc','bcndjs7w8widj2idj9xijjeow99q9ksnnxjos99w919oxkmd','btc',NULL,0.004924660000,1.000,0.004973906600,0.000002486953,0.000005000000,'cancelled','2026-02-23 10:16:44','2026-02-23 09:46:44','2026-02-23 09:47:23'),
+(4,11,2,3,0.000500000000,'btc','bcndjs7w8widj2idj9xijjeow99q9ksnnxjos99w919oxkmd','btc',NULL,0.004900120000,1.000,0.004949121200,0.000002474561,0.000005000000,'cancelled','2026-02-23 10:30:13','2026-02-23 10:00:13','2026-02-23 10:00:24');
 /*!40000 ALTER TABLE `trades` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -817,7 +839,7 @@ CREATE TABLE `user_flags` (
   CONSTRAINT `fk_user_flags_cleared_by` FOREIGN KEY (`cleared_by_user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_user_flags_set_by` FOREIGN KEY (`set_by_user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_user_flags_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -826,6 +848,8 @@ CREATE TABLE `user_flags` (
 
 LOCK TABLES `user_flags` WRITE;
 /*!40000 ALTER TABLE `user_flags` DISABLE KEYS */;
+INSERT INTO `user_flags` VALUES
+(1,3,'scam_alert','cleared','admin review',1,1,'2026-02-22 12:40:58','2026-02-22 12:41:53');
 /*!40000 ALTER TABLE `user_flags` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1018,4 +1042,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-02-22 11:06:44
+-- Dump completed on 2026-02-23 12:14:33
