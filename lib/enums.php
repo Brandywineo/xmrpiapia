@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../db/database.php';
+$pdo = db_get_pdo();
 
 /**
  * Get ENUM values from a table column (MySQL-safe)

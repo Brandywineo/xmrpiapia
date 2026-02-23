@@ -11,6 +11,7 @@ require_once __DIR__ . '/ads/apply_filters.php';
 $user_can_trade = false;
 if ($is_logged_in) {
     require_once __DIR__ . '/db/database.php';
+$pdo = db_get_pdo();
     $stmt = $pdo->prepare("
         SELECT pgp_public, backup_completed
         FROM users WHERE id = :id
