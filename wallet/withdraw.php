@@ -149,7 +149,7 @@ foreach ($withdrawals as $w) {
     <div class="withdraw-meta">
         <div class="withdraw-stat"><small>Available</small><div><strong><?= number_format($available, 12) ?> XMR</strong></div></div>
         <div class="withdraw-stat"><small>Model</small><div><strong>amount + fee</strong></div></div>
-        <div class="withdraw-stat"><small>Complete at</small><div><strong>1 confirmation</strong></div></div>
+        <div class="withdraw-stat"><small>Complete at</small><div><strong>2 confirmations</strong></div></div>
     </div>
 
     <form method="post" action="/wallet/withdraw_submit.php" class="card withdraw-form" id="withdrawForm" novalidate>

@@ -1,35 +1,22 @@
 <?php
-$latestNotifications = [];
-$notificationsPreviewError = null;
+$latestNotification = null;
 
 try {
-    $stmt = $pdo->prepare("\n        SELECT id, title, body, is_read, created_at\n        FROM notifications\n        WHERE user_id = ?\n        ORDER BY created_at DESC\n        LIMIT 5\n    ");
+    $stmt = $pdo->prepare("\n        SELECT id, title, body, is_read, created_at\n        FROM notifications\n        WHERE user_id = ? AND is_read = 0\n        ORDER BY created_at DESC\n        LIMIT 1\n    ");
     $stmt->execute([(int)$_SESSION['user_id']]);
-    $latestNotifications = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $latestNotification = $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
 } catch (Throwable $e) {
-    $notificationsPreviewError = 'Notifications are not available yet.';
+    $latestNotification = null;
 }
 ?>
 
-<section class="card notifications-preview">
-    <div class="notifications-preview-head">
-        <h2>Notifications</h2>
-        <a href="/notifications.php" class="view-all-link">View all</a>
-    </div>
-
-    <?php if ($notificationsPreviewError !== null): ?>
-        <p class="note" style="text-align:left;"><?= htmlspecialchars($notificationsPreviewError) ?></p>
-    <?php elseif (!$latestNotifications): ?>
-        <p class="note" style="text-align:left;">No notifications yet.</p>
-    <?php else: ?>
-        <div class="notifications-preview-list">
-            <?php foreach ($latestNotifications as $n): ?>
-                <a class="notification-row <?= (int)$n['is_read'] === 0 ? 'unread' : '' ?>" href="/notifications.php#n<?= (int)$n['id'] ?>">
-                    <strong><?= htmlspecialchars((string)$n['title']) ?></strong>
-                    <span><?= htmlspecialchars((string)$n['body']) ?></span>
-                    <small><?= htmlspecialchars((string)$n['created_at']) ?></small>
-                </a>
-            <?php endforeach; ?>
-        </div>
-    <?php endif; ?>
-</section>
+<?php if ($latestNotification): ?>
+    <a class="card notification-latest-card unread"
+       href="/notifications.php"
+       title="View all notifications"
+       style="display:block; color:inherit; text-decoration:none;">
+        <div style="font-weight:700; margin-bottom:4px;"><?= htmlspecialchars((string)$latestNotification['title']) ?></div>
+        <div class="note" style="text-align:left; margin:0;"><?= htmlspecialchars((string)$latestNotification['body']) ?></div>
+        <small style="color:#9a9a9a; display:block; margin-top:8px;"><?= htmlspecialchars((string)$latestNotification['created_at']) ?></small>
+    </a>
+<?php endif; ?>

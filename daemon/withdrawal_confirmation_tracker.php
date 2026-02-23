@@ -6,7 +6,7 @@ require_once __DIR__ . '/../includes/notifications.php';
 
 echo "[withdrawal-tracker] active\n";
 
-$stmt = $pdo->query("\n    SELECT id, txid\n    FROM withdrawals\n    WHERE status = 'broadcast'\n      AND txid IS NOT NULL\n    ORDER BY id ASC\n    LIMIT 40\n");
+$stmt = $pdo->query("\n    SELECT id, txid\n    FROM withdrawals\n    WHERE status IN ('broadcasted', 'broadcast')\n      AND txid IS NOT NULL\n    ORDER BY id ASC\n    LIMIT 40\n");
 $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 foreach ($rows as $w) {
@@ -31,15 +31,17 @@ foreach ($rows as $w) {
 
         $confirmations = (int)($transfer['confirmations'] ?? 0);
         if ($confirmations >= WITHDRAWAL_CONFIRMATIONS) {
-            $pdo->prepare("UPDATE withdrawals SET status = 'confirmed' WHERE id = ? AND status = 'broadcast'")
-                ->execute([$wid]);
-            $ownerStmt = $pdo->prepare('SELECT user_id FROM withdrawals WHERE id = ? LIMIT 1');
-            $ownerStmt->execute([$wid]);
-            $ownerId = (int)($ownerStmt->fetchColumn() ?? 0);
-            if ($ownerId > 0) {
-                notify_user($pdo, $ownerId, 'withdrawal_confirmed', 'Withdrawal confirmed', 'Your withdrawal is confirmed on-chain.', 'withdrawal', $wid);
+            $upd = $pdo->prepare("UPDATE withdrawals SET status = 'confirmed' WHERE id = ? AND status IN ('broadcasted', 'broadcast')");
+            $upd->execute([$wid]);
+            if ($upd->rowCount() > 0) {
+                $ownerStmt = $pdo->prepare('SELECT user_id FROM withdrawals WHERE id = ? LIMIT 1');
+                $ownerStmt->execute([$wid]);
+                $ownerId = (int)($ownerStmt->fetchColumn() ?? 0);
+                if ($ownerId > 0) {
+                    notify_user($pdo, $ownerId, 'withdrawal_confirmed', 'Withdrawal confirmed', 'Your withdrawal is confirmed on-chain.', 'withdrawal', $wid);
+                }
+                echo "[withdrawal-tracker] confirmed #{$wid}\n";
             }
-            echo "[withdrawal-tracker] confirmed #{$wid}\n";
         }
     } catch (Throwable $e) {
         echo "[withdrawal-tracker] error #{$wid}: " . $e->getMessage() . "\n";
