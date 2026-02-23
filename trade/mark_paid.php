@@ -90,7 +90,7 @@ try {
         $trade,
         'trade_paid',
         'Trade marked as paid',
-        sprintf('Trade #%d was marked paid by buyer. Seller can now release escrow.', $tradeId),
+        sprintf('%s was marked paid by buyer. Seller can now release escrow.', trade_display_ref($tradeId)),
         $userId
     );
 

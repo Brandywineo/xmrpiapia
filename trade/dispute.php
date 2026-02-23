@@ -45,14 +45,14 @@ try {
         $trade,
         'trade_disputed',
         'Trade dispute opened',
-        sprintf('Trade #%d has been disputed and is awaiting moderator review.', $tradeId),
+        sprintf('%s has been disputed and is awaiting moderator review.', trade_display_ref($tradeId)),
         $userId
     );
     trade_notify_moderators(
         $pdo,
         'trade_dispute_queue',
         'New dispute requires review',
-        sprintf('Trade #%d was disputed. Open dispute queue to review.', $tradeId),
+        sprintf('%s was disputed. Open dispute queue to review.', trade_display_ref($tradeId)),
         $tradeId
     );
 

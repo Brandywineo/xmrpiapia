@@ -5,6 +5,13 @@ require_once __DIR__ . '/state_machine.php';
 require_once __DIR__ . '/../includes/notifications.php';
 require_once __DIR__ . '/../includes/staff.php';
 
+
+function trade_display_ref(int $tradeId): string
+{
+    $normalized = max(0, min($tradeId, 99999999));
+    return 'TRXID' . str_pad((string)$normalized, 8, '0', STR_PAD_LEFT);
+}
+
 function trade_load_by_id(PDO $pdo, int $tradeId, bool $forUpdate = false): ?array
 {
     $sql = "

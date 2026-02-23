@@ -12,7 +12,7 @@ $status = (string)$trade['status'];
 ?>
 <a class="trade-row" href="/trade/view.php?id=<?= (int)$trade['id'] ?>">
     <div>
-        <strong>Trade #<?= (int)$trade['id'] ?></strong>
+        <strong><?= htmlspecialchars(trade_display_ref((int)$trade['id'])) ?></strong>
         <p><?= htmlspecialchars($verb . ' ' . $counterparty) ?></p>
         <small>Created: <?= htmlspecialchars((string)$trade['created_at']) ?></small>
     </div>

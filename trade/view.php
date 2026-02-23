@@ -44,7 +44,7 @@ $paymentExplorer = $payment ? explorer_tx_url((string)$payment['crypto'], (strin
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trade #<?= (int)$trade['id'] ?> | MoneroMarket</title>
+<title><?= htmlspecialchars(trade_display_ref((int)$trade['id'])) ?> | MoneroMarket</title>
 <link rel="stylesheet" href="/assets/global.css">
 <link rel="stylesheet" href="/trade/trade.css">
 </head>
@@ -54,7 +54,7 @@ $paymentExplorer = $payment ? explorer_tx_url((string)$payment['crypto'], (strin
 <div class="trade-detail-wrap">
     <section class="card trade-shell">
         <div class="trade-shell-head">
-            <h1>Trade #<?= (int)$trade['id'] ?></h1>
+            <h1><?= htmlspecialchars(trade_display_ref((int)$trade['id'])) ?></h1>
             <a class="trade-link" href="/trade/list.php">Back to Trades</a>
         </div>
 

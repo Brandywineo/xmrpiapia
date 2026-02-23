@@ -53,7 +53,7 @@ try {
         $trade,
         'trade_cancelled',
         'Trade cancelled',
-        sprintf('Trade #%d was cancelled before payment confirmation.', $tradeId),
+        sprintf('%s was cancelled before payment confirmation.', trade_display_ref($tradeId)),
         $userId
     );
 

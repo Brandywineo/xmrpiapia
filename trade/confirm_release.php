@@ -96,7 +96,7 @@ try {
         $trade,
         'trade_released',
         'Escrow released',
-        sprintf('Trade #%d escrow was released by seller. Please submit your review.', $tradeId),
+        sprintf('%s escrow was released by seller. Please submit your review.', trade_display_ref($tradeId)),
         $userId
     );
 

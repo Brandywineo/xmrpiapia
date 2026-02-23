@@ -42,7 +42,7 @@ try {
         $trade,
         'trade_dispute_resolved',
         'Dispute resolved',
-        sprintf('Trade #%d dispute was resolved in favor of %s.', $tradeId, $winnerText),
+        sprintf('%s dispute was resolved in favor of %s.', trade_display_ref($tradeId), $winnerText),
         $userId
     );
 

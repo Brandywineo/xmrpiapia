@@ -64,7 +64,7 @@ $disputes = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <div class="card dispute-card">
                 <div class="dispute-row">
                     <div>
-                        <h3>Trade #<?= (int)$trade['id'] ?></h3>
+                        <h3><?= htmlspecialchars(trade_display_ref((int)$trade['id'])) ?></h3>
                         <div class="dispute-meta">
                             Buyer: <?= htmlspecialchars((string)$trade['buyer_name']) ?> ·
                             Seller: <?= htmlspecialchars((string)$trade['seller_name']) ?>
